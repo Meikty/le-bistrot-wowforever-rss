@@ -81,6 +81,21 @@ def build_rss(items):
         if not title or not link or not article_id:
             continue
 
+        # Ne conserver que les actualités importantes
+        important_keywords = (
+            "hotfix",
+            "patch",
+            "class tuning",
+            "class adjustment",
+            "maintenance",
+            "known issues",
+            "server downtime",
+            "release notes",
+        )
+
+        if not any(keyword in title.lower() for keyword in important_keywords):
+            continue
+
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = title
         ET.SubElement(item, "link").text = link
